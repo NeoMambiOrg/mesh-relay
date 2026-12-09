@@ -1,0 +1,7 @@
+/data/
+*.db
+/dist/
+/mesh-relay
+/mesh-relay-probe
+.env
+.DS_Store
