@@ -7,7 +7,7 @@ COPY . .
 ARG VERSION=dev
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/mesh-relay ./cmd/mesh-relay
 
-FROM alpine:3.23
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates wget && adduser -D -u 10001 relay && mkdir -p /data && chown relay /data
 COPY --from=build /out/mesh-relay /usr/local/bin/mesh-relay
 USER relay
